@@ -8,11 +8,9 @@ import { TerminalConsole } from './components/Dashboard/TerminalConsole';
 import { DeveloperExport } from './components/Dashboard/DeveloperExport';
 import { scraperEngine } from './services/scraperEngine';
 import { Collector, ScrapedRecord, HealingEvent, TerminalLog } from './types/scraper';
-import { Sparkles, Zap, Shield, Heart } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('hud');
-  const [crtEnabled, setCrtEnabled] = useState<boolean>(true);
   const [selectedCollectorForHeal, setSelectedCollectorForHeal] = useState<string | undefined>();
 
   // Reactive state from scraper engine
@@ -37,23 +35,16 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-arcade-bg text-slate-200 relative font-sans flex flex-col justify-between arcade-grid-bg">
-      {/* CRT Scanline Shader Overlay */}
-      {crtEnabled && (
-        <div className="fixed inset-0 crt-overlay z-40 pointer-events-none" />
-      )}
-
+    <div className="min-h-screen bg-dark-bg text-zinc-light relative font-sans flex flex-col justify-between">
       <div>
         {/* Navigation Top Bar */}
         <Navbar
-          crtEnabled={crtEnabled}
-          onToggleCrt={() => setCrtEnabled(!crtEnabled)}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
         />
 
         {/* Main Content Area */}
-        <main className="max-w-7xl mx-auto px-4 py-6 relative z-10">
+        <main className="max-w-7xl mx-auto px-6 py-8 relative z-10">
           {activeTab === 'hud' && (
             <ScraperStudioHUD
               collectors={collectors}
@@ -95,27 +86,21 @@ export function App() {
         </main>
       </div>
 
-      {/* Retro Arcade Footer */}
-      <footer className="border-t-2 border-arcade-border bg-arcade-panel py-6 px-4 relative z-10 mt-12 font-mono text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-5 h-5 bg-amber-primary flex items-center justify-center font-pixel text-[10px] text-black font-bold">
+      {/* Clean Minimal Footer */}
+      <footer className="border-t border-dark-border bg-dark-surface py-6 px-6 relative z-10 mt-16 font-mono text-xs text-zinc-slate">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-5 h-5 bg-yellow-primary flex items-center justify-center font-pixel text-[10px] text-dark-bg font-bold">
               Ω
             </div>
-            <span className="font-silkscreen text-amber-bright text-xs">
+            <span className="font-silkscreen text-yellow-primary text-xs font-bold">
               OTO-HEAL SCRAPER
             </span>
-            <span>· Built for WeMakeDevs & Bright Data Hackathon</span>
+            <span>· Autonomous Self-Healing Web Intelligence</span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px]">
-            <span className="text-slate-400">
-              Stack: <strong className="text-slate-200">React 19 + TypeScript + Scraper Studio</strong>
-            </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-amber-glow font-bold">
-              Promo: wemakedevs
-            </span>
+          <div className="text-zinc-slate text-xs">
+            © 2026 OtoHeal. Zero-Downtime Autonomous Pipeline.
           </div>
         </div>
       </footer>
