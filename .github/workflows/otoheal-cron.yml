@@ -1,0 +1,48 @@
+name: OtoHeal Scraper Autonomous Cron & Self-Healing Watchdog
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  scrape-and-heal:
+    name: Run Collectors & Watchdog
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Bright Data CLI
+        run: npm install -g @brightdata/cli
+
+      - name: Execute Scrapers with Auto-Healing Fallback
+        env:
+          BRIGHTDATA_API_TOKEN: ${{ secrets.BRIGHTDATA_API_TOKEN }}
+        run: |
+          echo "Starting OtoHeal Scraper Autonomous Execution..."
+          
+          # Run GovProcure Collector
+          bdata scraper run c_gov_8f2a91 "https://procure.austintexas.gov/solicitations/active" --pretty > gov_rfps.json || \
+          bdata scraper heal c_gov_8f2a91 "The budget value moved from .budget-val to data-role=estimated-value child span.amt"
+          
+          # Run AgriPrice Collector
+          bdata scraper run c_agri_4e7b12 "https://exchange.midwestgrain.org/spot-ticker" --pretty > agri_spots.json || \
+          bdata scraper heal c_agri_4e7b12 "Grain exchange table updated to responsive ticker rows td.ticker-spot-val strong"
+          
+          # Run BioReg Sentinel Collector
+          bdata scraper run c_bioreg_91d3c5 "https://regulatory.biopharmbulletin.org/approvals" --pretty > bioreg_approvals.json || \
+          bdata scraper heal c_bioreg_91d3c5 "Regulatory status now located in semantic article meta span badge"
+
+      - name: Upload Harvested JSON Datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvested-data-payloads
+          path: "*.json"

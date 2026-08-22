@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-amber-primary: #F59E0B;
+  --color-amber-bright: #FBBF24;
+  --color-amber-dark: #B45309;
+  --color-cyan-primary: #06B6D4;
+  --color-cyan-bright: #22D3EE;
+  --color-cyan-dark: #0E7490;
+  --color-arcade-bg: #0B0F17;
+  --color-arcade-panel: #111827;
+  --color-arcade-card: #182234;
+  --color-arcade-border: #1F2E45;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+  border-left: 2px solid #1F2E45;
+}
+::-webkit-scrollbar-thumb {
+  background: #263B59;
+  border: 1px solid #F59E0B;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+/* Retro Pixel Border Utilities */
+.pixel-box {
+  background-color: #111827;
+  border: 3px solid #1F2E45;
+  box-shadow: 
+    3px 3px 0px #030712,
+    -1px -1px 0px #263B59;
+  position: relative;
+}
+
+.pixel-box-amber {
+  background-color: #111827;
+  border: 3px solid #B45309;
+  box-shadow: 
+    3px 3px 0px #78350F,
+    -2px -2px 0px #FBBF24,
+    0 0 16px rgba(245, 158, 11, 0.18);
+  position: relative;
+}
+
+.pixel-box-cyan {
+  background-color: #111827;
+  border: 3px solid #0E7490;
+  box-shadow: 
+    3px 3px 0px #164E63,
+    -2px -2px 0px #22D3EE,
+    0 0 16px rgba(6, 182, 212, 0.18);
+  position: relative;
+}
+
+.pixel-box-crimson {
+  background-color: #1a1014;
+  border: 3px solid #991B1B;
+  box-shadow: 
+    3px 3px 0px #450a0a,
+    -2px -2px 0px #F87171,
+    0 0 16px rgba(239, 68, 68, 0.25);
+  position: relative;
+}
+
+/* Chunky Pixel Buttons with 3D Press Action */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem;
+  border: 2px solid;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.pixel-btn-amber {
+  background-color: #F59E0B;
+  color: #0B0F17;
+  border-color: #FEF08A;
+  box-shadow: 3px 3px 0px #78350F, -1px -1px 0px #FEF08A;
+  font-weight: 700;
+}
+.pixel-btn-amber:hover {
+  background-color: #FBBF24;
+  box-shadow: 4px 4px 0px #78350F, -1px -1px 0px #FEF08A;
+}
+.pixel-btn-amber:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #78350F;
+}
+
+.pixel-btn-cyan {
+  background-color: #06B6D4;
+  color: #0B0F17;
+  border-color: #A5F3FC;
+  box-shadow: 3px 3px 0px #164E63, -1px -1px 0px #A5F3FC;
+  font-weight: 700;
+}
+.pixel-btn-cyan:hover {
+  background-color: #22D3EE;
+  box-shadow: 4px 4px 0px #164E63, -1px -1px 0px #A5F3FC;
+}
+.pixel-btn-cyan:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #164E63;
+}
+
+.pixel-btn-dark {
+  background-color: #182234;
+  color: #E2E8F0;
+  border-color: #263B59;
+  box-shadow: 3px 3px 0px #030712;
+}
+.pixel-btn-dark:hover {
+  background-color: #1F2E45;
+  border-color: #06B6D4;
+  color: #22D3EE;
+}
+.pixel-btn-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #030712;
+}
+
+.pixel-btn-crimson {
+  background-color: #EF4444;
+  color: #FFFFFF;
+  border-color: #FCA5A5;
+  box-shadow: 3px 3px 0px #7F1D1D;
+  font-weight: 700;
+}
+.pixel-btn-crimson:hover {
+  background-color: #DC2626;
+}
+.pixel-btn-crimson:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #7F1D1D;
+}
+
+/* CRT Scanlines Overlay */
+.crt-overlay {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 4px 100%;
+  pointer-events: none;
+}
+
+/* Retro Pixel Health Gauge (HP Bar) */
+.pixel-hp-container {
+  border: 2px solid #263B59;
+  background: #0B0F17;
+  padding: 2px;
+  box-shadow: inset 1px 1px 0px #000;
+}
+.pixel-hp-bar {
+  height: 12px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0,
+    currentColor 8px,
+    transparent 8px,
+    transparent 10px
+  );
+}
+
+/* Pixel Badge */
+.pixel-tag {
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Blinking Retro Terminal Cursor */
+.pixel-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background-color: #F59E0B;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Arcade Grid Background */
+.arcade-grid-bg {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(31, 46, 69, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 46, 69, 0.35) 1px, transparent 1px);
+}
