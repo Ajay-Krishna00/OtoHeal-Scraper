@@ -94,26 +94,26 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pixel-box-yellow p-6 bg-dark-surface space-y-2">
+      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Bot className="w-6 h-6 text-yellow-primary" />
-            <h2 className="font-pixel text-base sm:text-lg text-yellow-bright">
+            <Bot className="w-6 h-6 text-yellow-400" />
+            <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
               RAG KNOWLEDGE HUB · CHAT WITH DATA
             </h2>
           </div>
-          <span className="pixel-tag border-yellow-primary/40 bg-yellow-deep/20 text-yellow-primary font-bold">
+          <span className="pixel-tag border-yellow-400 bg-yellow-950 text-yellow-300 font-bold text-xs">
             {records.length} RECORDS INDEXED
           </span>
         </div>
-        <p className="font-mono text-xs sm:text-sm text-zinc-slate leading-relaxed">
+        <p className="font-sans text-sm text-slate-200 leading-relaxed font-normal">
           Query live web intelligence without manual searching. Answers are synthesized directly from self-healed Bright Data collectors with verifiable citations.
         </p>
       </div>
 
-      {/* Suggested Quick Prompts */}
-      <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
-        <span className="font-silkscreen text-xs text-yellow-primary flex items-center gap-1.5 font-bold">
+      {/* Quick Prompts */}
+      <div className="flex items-center gap-2.5 flex-wrap font-sans text-xs">
+        <span className="font-silkscreen text-xs text-yellow-400 flex items-center gap-1.5 font-bold">
           <Lightbulb className="w-4 h-4" />
           <span>PROMPTS:</span>
         </span>
@@ -121,7 +121,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
           <button
             key={idx}
             onClick={() => handleSendMessage(p)}
-            className="pixel-btn pixel-btn-dark text-xs py-2 px-3.5 text-zinc-slate hover:text-yellow-bright border-dark-border"
+            className="pixel-btn pixel-btn-dark text-xs py-2.5 px-4 text-white hover:text-yellow-300 border-slate-600 font-bold"
           >
             {p}
           </button>
@@ -129,55 +129,55 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
       </div>
 
       {/* Chat Messages */}
-      <div className="pixel-box p-6 bg-dark-surface min-h-[460px] max-h-[550px] overflow-y-auto space-y-5 font-mono text-xs">
+      <div className="pixel-box p-6 bg-[#111827] min-h-[480px] max-h-[580px] overflow-y-auto space-y-6 font-sans text-sm">
         {messages.map((msg) => {
           const isUser = msg.sender === 'user';
           return (
             <div
               key={msg.id}
-              className={`flex gap-3.5 ${isUser ? 'justify-end' : 'justify-start'}`}
+              className={`flex gap-4 ${isUser ? 'justify-end' : 'justify-start'}`}
             >
               {!isUser && (
-                <div className="w-9 h-9 bg-yellow-primary border-2 border-yellow-bright flex items-center justify-center font-pixel text-xs text-black font-bold shrink-0 mt-1">
+                <div className="w-10 h-10 bg-yellow-400 border-2 border-yellow-200 flex items-center justify-center font-pixel text-xs text-black font-bold shrink-0 mt-1">
                   AI
                 </div>
               )}
 
               <div
-                className={`max-w-2xl p-5 space-y-3 border-2 ${
+                className={`max-w-2xl p-6 space-y-3 border-2 ${
                   isUser
-                    ? 'bg-yellow-primary/10 border-yellow-primary text-zinc-light'
-                    : 'bg-dark-bg border-dark-border text-zinc-light'
+                    ? 'bg-yellow-950/40 border-yellow-400 text-white'
+                    : 'bg-[#0B0F19] border-slate-700 text-white'
                 }`}
               >
-                <div className="flex items-center justify-between text-xs text-zinc-slate border-b border-dark-border/60 pb-2 mb-2">
-                  <span className="font-silkscreen font-bold text-yellow-primary">
+                <div className="flex items-center justify-between text-xs text-slate-300 border-b border-slate-700 pb-2 mb-2">
+                  <span className="font-silkscreen font-bold text-yellow-400">
                     {isUser ? 'OPERATOR' : 'OTOHEAL RAG AGENT'}
                   </span>
-                  <span>{msg.timestamp}</span>
+                  <span className="font-mono text-slate-400">{msg.timestamp}</span>
                 </div>
 
-                <div className="whitespace-pre-line leading-relaxed text-sm">
+                <div className="whitespace-pre-line leading-relaxed text-sm text-slate-100 font-normal">
                   {msg.content}
                 </div>
 
                 {/* Citations */}
                 {msg.citations && msg.citations.length > 0 && (
-                  <div className="pt-3 mt-3 border-t border-dark-border space-y-2">
-                    <span className="text-xs font-silkscreen text-yellow-primary block font-bold">
+                  <div className="pt-3 mt-3 border-t border-slate-700 space-y-2">
+                    <span className="text-xs font-silkscreen text-yellow-400 block font-bold">
                       SOURCE CITATIONS:
                     </span>
-                    <div className="flex items-center gap-2.5 flex-wrap">
+                    <div className="flex items-center gap-3 flex-wrap">
                       {msg.citations.map((c, i) => (
                         <a
                           key={i}
                           href={c.sourceUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="pixel-tag border-dark-border bg-dark-card hover:border-yellow-primary text-zinc-light text-xs gap-1.5 transition-colors"
+                          className="pixel-tag border-slate-600 bg-slate-800 hover:border-yellow-400 text-white text-xs gap-2 transition-colors font-bold"
                         >
                           <span>{c.title}</span>
-                          <strong className="text-yellow-primary font-mono font-bold">({c.keyMetric})</strong>
+                          <strong className="text-yellow-400 font-mono font-bold">({c.keyMetric})</strong>
                           <ExternalLink className="w-3.5 h-3.5 ml-1" />
                         </a>
                       ))}
@@ -187,7 +187,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
               </div>
 
               {isUser && (
-                <div className="w-9 h-9 bg-dark-card border-2 border-yellow-primary flex items-center justify-center font-pixel text-xs text-yellow-primary font-bold shrink-0 mt-1">
+                <div className="w-10 h-10 bg-slate-800 border-2 border-yellow-400 flex items-center justify-center font-pixel text-xs text-yellow-400 font-bold shrink-0 mt-1">
                   OP
                 </div>
               )}
@@ -196,11 +196,11 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
         })}
 
         {isThinking && (
-          <div className="flex items-center gap-3.5">
-            <div className="w-9 h-9 bg-yellow-primary/50 border-2 border-yellow-bright flex items-center justify-center font-pixel text-xs text-black shrink-0 animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 bg-yellow-400/50 border-2 border-yellow-300 flex items-center justify-center font-pixel text-xs text-black shrink-0 animate-pulse">
               ..
             </div>
-            <div className="p-4 bg-dark-bg border border-yellow-primary/40 text-yellow-bright text-xs font-mono animate-pulse">
+            <div className="p-4 bg-[#0B0F19] border-2 border-yellow-400 text-yellow-300 text-sm font-sans animate-pulse font-medium">
               Synthesizing vector knowledge across self-healed data schemas...
             </div>
           </div>
@@ -217,11 +217,11 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleSendMessage();
           }}
-          className="flex-1 bg-dark-surface border-2 border-dark-border px-5 py-3.5 text-zinc-light font-mono text-sm placeholder-zinc-slate focus:border-yellow-primary outline-none"
+          className="flex-1 bg-[#111827] border-2 border-slate-600 px-5 py-4 text-white font-sans text-base placeholder-slate-400 focus:border-yellow-400 outline-none"
         />
         <button
           onClick={() => handleSendMessage()}
-          className="pixel-btn pixel-btn-yellow text-xs gap-2 py-3.5 px-6"
+          className="pixel-btn pixel-btn-yellow text-xs gap-2 py-4 px-7 font-bold"
         >
           <Send className="w-4 h-4" />
           <span>QUERY</span>

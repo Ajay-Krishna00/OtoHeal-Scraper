@@ -7,30 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: {
-          bg: "#0A0D14",
-          surface: "#121722",
-          card: "#182030",
-          border: "#232D42",
-          hover: "#2A364F",
-          muted: "#64748B",
-        },
-        yellow: {
-          bright: "#FDE047",
-          primary: "#FACC15",
-          amber: "#F59E0B",
-          dark: "#CA8A04",
-          deep: "#854D0E",
-        },
-        coral: {
-          bright: "#FDA4AF",
-          primary: "#F43F5E",
-          dark: "#BE123C",
-        },
-        zinc: {
-          light: "#F1F5F9",
-          slate: "#94A3B8",
-          dark: "#334155",
+        brand: {
+          bg: "#0B0F19",
+          surface: "#111827",
+          card: "#1E293B",
+          border: "#334155",
+          borderBright: "#475569",
+          yellow: "#FACC15",
+          yellowHover: "#FDE047",
+          yellowDark: "#CA8A04",
+          coral: "#F43F5E",
+          coralDark: "#9F1239",
+          textPrimary: "#FFFFFF",
+          textSecondary: "#CBD5E1",
+          textMuted: "#94A3B8",
         }
       },
       fontFamily: {
@@ -38,12 +28,13 @@ export default {
         silkscreen: ['"Silkscreen"', 'monospace'],
         pixelify: ['"Pixelify Sans"', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
-        'pixel-yellow': '3px 3px 0px #854D0E',
-        'pixel-dark': '4px 4px 0px #030712',
-        'pixel-card': '4px 4px 0px #080B11',
+        'pixel-yellow': '4px 4px 0px #854D0E',
+        'pixel-dark': '4px 4px 0px #000000',
+        'pixel-card': '4px 4px 0px #0F172A',
+        'glow-yellow': '0 0 25px rgba(250, 204, 21, 0.25)',
       },
     },
   },

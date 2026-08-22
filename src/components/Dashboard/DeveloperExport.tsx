@@ -143,71 +143,71 @@ main().catch(console.error);
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pixel-box-yellow p-6 bg-dark-surface space-y-2">
+      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-3">
         <div className="flex items-center gap-3">
-          <GitBranch className="w-6 h-6 text-yellow-primary" />
-          <h2 className="font-pixel text-base sm:text-lg text-yellow-bright">
+          <GitBranch className="w-6 h-6 text-yellow-400" />
+          <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
             DEVELOPER EXPORT & CI/CD PIPELINE
           </h2>
         </div>
-        <p className="font-mono text-xs sm:text-sm text-zinc-slate leading-relaxed">
-          Every scraper designed in Scraper Studio returns a production <code className="text-yellow-bright font-bold">c_*</code> Collector ID. Export GitHub Actions, coding agent rules, and backend scripts ready for instant deployment.
+        <p className="font-sans text-sm text-slate-200 leading-relaxed font-normal">
+          Every scraper designed in Scraper Studio returns a production <code className="text-yellow-300 font-bold font-mono">c_*</code> Collector ID. Export GitHub Actions, coding agent rules, and backend scripts ready for instant deployment.
         </p>
       </div>
 
       {/* Snippet Tabs */}
-      <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
+      <div className="flex items-center gap-3 flex-wrap font-sans text-xs">
         <button
           onClick={() => { soundEngine.playChirp(); setActiveSnippetTab('rules'); }}
-          className={`pixel-btn text-xs py-2 px-3.5 ${activeSnippetTab === 'rules' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
+          className={`pixel-btn text-xs py-2.5 px-4 font-bold ${activeSnippetTab === 'rules' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
         >
-          <FileText className="w-4 h-4 mr-1.5" />
+          <FileText className="w-4 h-4 mr-2" />
           <span>AGENT RULES (CLAUDE.MD)</span>
         </button>
 
         <button
           onClick={() => { soundEngine.playChirp(); setActiveSnippetTab('github_action'); }}
-          className={`pixel-btn text-xs py-2 px-3.5 ${activeSnippetTab === 'github_action' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
+          className={`pixel-btn text-xs py-2.5 px-4 font-bold ${activeSnippetTab === 'github_action' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
         >
-          <GitBranch className="w-4 h-4 mr-1.5" />
+          <GitBranch className="w-4 h-4 mr-2" />
           <span>GITHUB ACTION CI/CD</span>
         </button>
 
         <button
           onClick={() => { soundEngine.playChirp(); setActiveSnippetTab('python'); }}
-          className={`pixel-btn text-xs py-2 px-3.5 ${activeSnippetTab === 'python' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
+          className={`pixel-btn text-xs py-2.5 px-4 font-bold ${activeSnippetTab === 'python' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
         >
-          <Code className="w-4 h-4 mr-1.5" />
+          <Code className="w-4 h-4 mr-2" />
           <span>PYTHON 3 SDK</span>
         </button>
 
         <button
           onClick={() => { soundEngine.playChirp(); setActiveSnippetTab('node'); }}
-          className={`pixel-btn text-xs py-2 px-3.5 ${activeSnippetTab === 'node' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
+          className={`pixel-btn text-xs py-2.5 px-4 font-bold ${activeSnippetTab === 'node' ? 'pixel-btn-yellow' : 'pixel-btn-dark'}`}
         >
-          <Code className="w-4 h-4 mr-1.5" />
+          <Code className="w-4 h-4 mr-2" />
           <span>NODE.JS SCRIPT</span>
         </button>
       </div>
 
       {/* Code Viewer */}
-      <div className="pixel-box p-6 bg-dark-surface space-y-4 font-mono text-xs">
-        <div className="flex items-center justify-between border-b border-dark-border pb-3.5">
+      <div className="pixel-box p-6 bg-[#111827] space-y-4 font-mono text-xs">
+        <div className="flex items-center justify-between border-b-2 border-slate-700 pb-4">
           <div>
-            <span className="font-silkscreen text-sm text-zinc-light font-bold block">{current.title}</span>
-            <span className="text-xs text-zinc-slate mt-0.5 block">{current.desc}</span>
+            <span className="font-silkscreen text-base text-white font-bold block">{current.title}</span>
+            <span className="text-xs text-slate-300 font-sans mt-1 block font-medium">{current.desc}</span>
           </div>
 
           <button
             onClick={() => handleCopy(activeSnippetTab, current.content)}
-            className="pixel-btn pixel-btn-yellow text-xs gap-2 py-2 px-4"
+            className="pixel-btn pixel-btn-yellow text-xs gap-2 py-2.5 px-5 font-bold"
           >
-            {copiedKey === activeSnippetTab ? <Check className="w-4 h-4 text-emerald-950" /> : <Copy className="w-4 h-4" />}
+            {copiedKey === activeSnippetTab ? <Check className="w-4 h-4 text-black font-bold" /> : <Copy className="w-4 h-4" />}
             <span>{copiedKey === activeSnippetTab ? 'COPIED TO CLIPBOARD' : 'COPY SNIPPET'}</span>
           </button>
         </div>
 
-        <pre className="bg-[#06080D] p-5 border-2 border-dark-border text-yellow-bright font-mono text-xs overflow-x-auto max-h-[480px] leading-relaxed select-all">
+        <pre className="bg-[#06080D] p-6 border-2 border-slate-700 text-yellow-300 font-mono text-xs sm:text-sm overflow-x-auto max-h-[500px] leading-relaxed select-all">
           {current.content}
         </pre>
       </div>

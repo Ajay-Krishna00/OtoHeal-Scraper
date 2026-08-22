@@ -2,73 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-yellow: #FACC15;
-  --color-yellow-bright: #FDE047;
-  --color-yellow-dark: #CA8A04;
-  --color-bg: #0A0D14;
-  --color-surface: #121722;
-  --color-card: #182030;
-  --color-border: #232D42;
+@layer base {
+  body {
+    background-color: #0B0F19;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
 }
 
 /* Custom Clean Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0D14;
+  background: #0B0F19;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232D42;
+  background: #334155;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #FACC15;
 }
 
-/* Clean, Modern Pixel Box */
+/* High-Contrast Modern Pixel Cards */
 .pixel-box {
-  background-color: #121722;
-  border: 2px solid #232D42;
-  box-shadow: 3px 3px 0px #05070A;
+  background-color: #111827;
+  border: 2px solid #334155;
+  box-shadow: 4px 4px 0px #000000;
 }
 
 .pixel-box-yellow {
-  background-color: #121722;
+  background-color: #111827;
   border: 2px solid #FACC15;
-  box-shadow: 4px 4px 0px #854D0E, 0 0 20px rgba(250, 204, 21, 0.12);
+  box-shadow: 4px 4px 0px #854D0E, 0 0 20px rgba(250, 204, 21, 0.15);
 }
 
 .pixel-box-coral {
-  background-color: #160D12;
+  background-color: #1A0C14;
   border: 2px solid #F43F5E;
-  box-shadow: 4px 4px 0px #881337, 0 0 20px rgba(244, 63, 94, 0.15);
+  box-shadow: 4px 4px 0px #881337, 0 0 20px rgba(244, 63, 94, 0.2);
 }
 
-/* Chunky Tactile Buttons */
+/* Chunky High-Contrast Pixel Buttons */
 .pixel-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: 'Silkscreen', 'Press Start 2P', monospace;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   letter-spacing: 0.05em;
-  padding: 0.65rem 1.25rem;
+  padding: 0.75rem 1.4rem;
   border: 2px solid;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
   user-select: none;
   cursor: pointer;
   border-radius: 0;
+  font-weight: 700;
 }
 
 .pixel-btn-yellow {
   background-color: #FACC15;
-  color: #0A0D14;
+  color: #000000;
   border-color: #FDE047;
   box-shadow: 3px 3px 0px #854D0E;
-  font-weight: 700;
 }
 .pixel-btn-yellow:hover {
   background-color: #FDE047;
@@ -80,19 +78,19 @@
 }
 
 .pixel-btn-dark {
-  background-color: #182030;
-  color: #F1F5F9;
-  border-color: #2D3A54;
-  box-shadow: 3px 3px 0px #05070A;
+  background-color: #1E293B;
+  color: #FFFFFF;
+  border-color: #475569;
+  box-shadow: 3px 3px 0px #000000;
 }
 .pixel-btn-dark:hover {
-  background-color: #232D42;
+  background-color: #334155;
   border-color: #FACC15;
   color: #FDE047;
 }
 .pixel-btn-dark:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #05070A;
+  box-shadow: 1px 1px 0px #000000;
 }
 
 .pixel-btn-coral {
@@ -100,7 +98,6 @@
   color: #FFFFFF;
   border-color: #FDA4AF;
   box-shadow: 3px 3px 0px #881337;
-  font-weight: 700;
 }
 .pixel-btn-coral:hover {
   background-color: #E11D48;
@@ -110,34 +107,35 @@
   box-shadow: 1px 1px 0px #881337;
 }
 
-/* Minimal Health Bar */
+/* High-Contrast Health Bar */
 .pixel-hp-container {
-  border: 2px solid #232D42;
-  background: #0A0D14;
+  border: 2px solid #334155;
+  background: #000000;
   padding: 3px;
 }
 .pixel-hp-bar {
-  height: 14px;
+  height: 16px;
   transition: width 0.4s ease-out;
 }
 
 /* Pixel Badge Tags */
 .pixel-tag {
   font-family: 'Silkscreen', monospace;
-  font-size: 0.7rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid;
   letter-spacing: 0.05em;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  font-weight: 700;
 }
 
 /* Blinking Terminal Cursor */
 .pixel-cursor {
   display: inline-block;
-  width: 9px;
-  height: 16px;
+  width: 10px;
+  height: 18px;
   background-color: #FACC15;
   vertical-align: middle;
   animation: blink 1s step-end infinite;

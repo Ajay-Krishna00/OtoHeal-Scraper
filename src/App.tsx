@@ -35,7 +35,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg text-zinc-light relative font-sans flex flex-col justify-between">
+    <div className="min-h-screen bg-[#0B0F19] text-white relative font-sans flex flex-col justify-between">
       <div>
         {/* Navigation Top Bar */}
         <Navbar
@@ -87,19 +87,19 @@ export function App() {
       </div>
 
       {/* Clean Minimal Footer */}
-      <footer className="border-t border-dark-border bg-dark-surface py-6 px-6 relative z-10 mt-16 font-mono text-xs text-zinc-slate">
+      <footer className="border-t border-slate-800 bg-[#111827] py-6 px-6 relative z-10 mt-16 font-sans text-xs text-slate-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 bg-yellow-primary flex items-center justify-center font-pixel text-[10px] text-dark-bg font-bold">
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6 bg-yellow-400 flex items-center justify-center font-pixel text-xs text-black font-bold">
               Ω
             </div>
-            <span className="font-silkscreen text-yellow-primary text-xs font-bold">
+            <span className="font-silkscreen text-yellow-400 text-sm font-bold">
               OTO-HEAL SCRAPER
             </span>
-            <span>· Autonomous Self-Healing Web Intelligence</span>
+            <span className="text-slate-400">· Autonomous Self-Healing Web Intelligence</span>
           </div>
 
-          <div className="text-zinc-slate text-xs">
+          <div className="text-slate-400 text-xs font-mono font-medium">
             © 2026 OtoHeal. Zero-Downtime Autonomous Pipeline.
           </div>
         </div>
