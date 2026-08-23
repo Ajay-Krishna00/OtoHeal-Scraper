@@ -205,8 +205,8 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
 
       {/* Record Modal */}
       {activeRecordModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="pixel-box-yellow p-8 max-w-2xl w-full bg-[#111827] space-y-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-[999] overflow-y-auto">
+          <div className="pixel-box-yellow p-8 max-w-2xl w-full bg-[#111827] space-y-6 max-h-[90vh] overflow-y-auto my-auto shadow-2xl">
             <div className="flex items-center justify-between border-b-2 border-slate-700 pb-4">
               <div className="flex items-center gap-3">
                 <FileJson className="w-6 h-6 text-yellow-400" />

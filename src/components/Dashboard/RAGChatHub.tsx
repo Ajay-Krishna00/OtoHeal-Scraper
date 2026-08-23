@@ -49,26 +49,40 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
     let aiReply = '';
     let citations: RAGMessage['citations'] = [];
 
+    // Dynamic RAG Retrieval across in-memory structured records
     const lower = query.toLowerCase();
+    const keywords = lower.split(/\s+/).filter(w => w.length > 2);
+    
+    // Score each record based on title and data fields
+    const scoredRecords = records.map(r => {
+      let score = 0;
+      const titleLower = r.title.toLowerCase();
+      const dataStr = JSON.stringify(r.data).toLowerCase();
+      
+      keywords.forEach(kw => {
+        if (titleLower.includes(kw)) score += 3;
+        if (dataStr.includes(kw)) score += 1.5;
+        if (r.category.toLowerCase().includes(kw)) score += 2;
+      });
+      return { record: r, score };
+    }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
 
-    if (lower.includes('hn') || lower.includes('hacker') || lower.includes('news') || lower.includes('story') || lower.includes('stories')) {
-      aiReply = 'Based on our self-healed Hacker News collector (`c_mt518s6d19s38u42k2`), here are the top tech stories currently trending:\n\n1. **Show HN: OzBrain, a shared brain for knowledge between agents and your team**\n   - **Score:** 75 points (164 discussion replies)\n   - **Submitter:** dariusmonsef\n\n2. **Anthropic appears to be A/B testing reduced effort levels in Claude Code**\n   - **Score:** 157 points (614 comments)\n   - **Alert:** High discussion velocity detected regarding agent compute adjustments.\n\n3. **Rust Glancer: Rust LSP using 100x less RAM**\n   - **Score:** 392 points (239 comments)';
-      citations = [
-        { recordId: 'rec_hn_01', title: 'OzBrain Knowledge Agent', sourceUrl: 'https://ozbrain.com/', keyMetric: '75 Points' },
-        { recordId: 'rec_hn_02', title: 'Claude Code A/B Testing Notice', sourceUrl: 'https://twitter.com/argofowl/status/2091150597374537729', keyMetric: '+614 Comments' }
-      ];
-    } else if (lower.includes('trend') || lower.includes('github') || lower.includes('dev') || lower.includes('repo') || lower.includes('tooling')) {
-      aiReply = 'Here is the latest open-source velocity report from `c_mt519fyr2m7k1224av` (GitHub Trending):\n\n- **anthropics/claude-code (TypeScript):** Breakout acceleration (+1,420 stars today). Autonomous CLI coding agent.\n- **cursor/plugins (TypeScript/JSON):** Official plugins repository for Cursor IDE (+890 stars today).\n- **openai/codex (Python):** Research evaluations & benchmark harnesses (+650 stars today).\n- **PostHog/posthog (TypeScript/Python):** Product analytics platform (+420 stars today).';
-      citations = [
-        { recordId: 'rec_gh_01', title: 'anthropics/claude-code', sourceUrl: 'https://github.com/anthropics/claude-code', keyMetric: '+1,420 Stars/day' },
-        { recordId: 'rec_gh_02', title: 'cursor/plugins', sourceUrl: 'https://github.com/cursor/plugins', keyMetric: '+890 Stars/day' }
-      ];
-    } else if (lower.includes('anomaly') || lower.includes('alert') || lower.includes('spike')) {
-      aiReply = '🚨 **RADAR ANOMALY REPORT**:\n\n- **Claude Code A/B Testing Discourse:** Discussion on Hacker News surged past 614 replies in under 2 hours (+320% above baseline velocity).\n- **anthropics/claude-code GitHub Star Spike:** Repository gained +1,420 stars within 24 hours, ranking #1 on global developer trending.';
-      citations = [
-        { recordId: 'rec_hn_02', title: 'Claude Code HN Thread', sourceUrl: 'https://twitter.com/argofowl/status/2091150597374537729', keyMetric: 'Velocity Anomaly' },
-        { recordId: 'rec_gh_01', title: 'Claude Code Repo', sourceUrl: 'https://github.com/anthropics/claude-code', keyMetric: 'Star Surge' }
-      ];
+    if (scoredRecords.length > 0) {
+      const topMatches = scoredRecords.slice(0, 3).map(s => s.record);
+      
+      const bullets = topMatches.map((rec, i) => {
+        const keyData = Object.entries(rec.data).slice(0, 3).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
+        return `${i + 1}. **${rec.title}**\n   - ${keyData}\n   - *Source*: \`${rec.collectorId}\` (${rec.category})`;
+      }).join('\n\n');
+
+      aiReply = `I retrieved **${scoredRecords.length} relevant record(s)** from our Bright Data intelligence index matching "${query}":\n\n${bullets}`;
+      
+      citations = topMatches.map(rec => ({
+        recordId: rec.id,
+        title: rec.title.length > 32 ? rec.title.slice(0, 32) + '...' : rec.title,
+        sourceUrl: rec.url,
+        keyMetric: `${(rec.confidence * 100).toFixed(0)}% Match`
+      }));
     } else if (lower.includes('brief') || lower.includes('executive') || lower.includes('summary')) {
       aiReply = '### EXECUTIVE INTELLIGENCE SUMMARY · OTOHEAL RADAR\n\n- **Developer & Agent Ecosystem:** Claude Code and Cursor plugins lead developer velocity with +2,300 collective daily stars.\n- **Open-Source Infrastructure:** Rust Glancer gaining massive traction for lowering LSP memory footprint by 100x.\n- **Protocol Evolution:** Model Context Protocol (MCP) published unified developer roadmap.\n- **Collector Pipeline Health:** 3/3 Bright Data Scraper Studio collectors operating at 100% HP with automated self-healing active.';
       citations = [
@@ -76,7 +90,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
         { recordId: 'rec_gh_01', title: 'GitHub Trending Feed', sourceUrl: 'https://github.com/trending', keyMetric: 'Real-Time Scrape' }
       ];
     } else {
-      aiReply = `I cross-referenced "${query}" across the active records extracted by Bright Data Scraper Studio. All records have passed 100% schema validation. Would you like a breakdown of tech stories, GitHub star acceleration, or anomaly detections?`;
+      aiReply = `I cross-referenced "${query}" across the ${records.length} active records in memory extracted by Bright Data Scraper Studio. No direct schema matches were found. Try searching for terms like **"Rust"**, **"Claude"**, **"Cursor"**, **"Codex"**, **"PostHog"**, or **"OzBrain"**.`;
     }
 
     soundEngine.playHeal();

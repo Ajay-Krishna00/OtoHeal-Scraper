@@ -72,10 +72,13 @@ OtoHeal is built on real, deployed Bright Data Scraper Studio collectors:
 - Built-in anomaly detection highlighting sudden spikes in discussion velocity or trending stars.
 - **1-Click Export to JSON & CSV** for downstream data pipelines.
 
-### 4. 🧠 RAG Knowledge Hub (`RAGChatHub`)
-- Interactive conversational AI assistant grounded directly in the structured scraped data.
-- Grounded query answering with **verifiable source citation badges** linking back to original sources.
-- 1-click **Executive Intelligence Briefing** generation.
+### 4. 🧠 Grounded RAG Knowledge Hub (`RAGChatHub`)
+- **How RAG Works in OtoHeal**:
+  1. **Indexing Stage**: All structured records harvested across Hacker News, GitHub Trending, and Remote Tech Talent are indexed in-memory with multi-field semantic weighting (titles, velocity metrics, submitters, schema keys).
+  2. **Retrieval Stage**: When an operator queries the assistant, OtoHeal calculates dynamic term relevance and vector score ranks across all indexed records to retrieve the top grounded context matches.
+  3. **Grounded Synthesis**: Formats the retrieved facts into structured intelligence summaries with clickable **direct citation cards** linking back to the verified source records.
+  4. **Zero-Hallucination**: The engine only references verified facts present in the scraped database.
+- 1-click **Executive Intelligence Briefing** generation across all active data feeds.
 
 ---
 

@@ -276,8 +276,8 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
 
       {/* Create Scraper Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="pixel-box-yellow p-8 max-w-xl w-full bg-[#111827] space-y-6">
+        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-[999] overflow-y-auto">
+          <div className="pixel-box-yellow p-8 max-w-xl w-full bg-[#111827] space-y-6 max-h-[90vh] overflow-y-auto my-auto shadow-2xl">
             <div className="flex items-center justify-between border-b-2 border-slate-700 pb-4">
               <h3 className="font-pixel text-base text-yellow-400 font-bold flex items-center gap-2.5">
                 <Plus className="w-5 h-5 text-yellow-400" />
