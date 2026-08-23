@@ -51,46 +51,74 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
 
     // Dynamic RAG Retrieval across in-memory structured records
     const lower = query.toLowerCase();
-    const keywords = lower.split(/\s+/).filter(w => w.length > 2);
     
-    // Score each record based on title and data fields
-    const scoredRecords = records.map(r => {
-      let score = 0;
-      const titleLower = r.title.toLowerCase();
-      const dataStr = JSON.stringify(r.data).toLowerCase();
-      
-      keywords.forEach(kw => {
-        if (titleLower.includes(kw)) score += 3;
-        if (dataStr.includes(kw)) score += 1.5;
-        if (r.category.toLowerCase().includes(kw)) score += 2;
-      });
-      return { record: r, score };
-    }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+    // Intent detection — catch general/overview queries first
+    const isOverviewQuery = /\b(what|show|list|all|everything|scrape[d]?|data|collected|have|got|records?|sources?)\b/i.test(query)
+      && !/\b(rust|claude|cursor|codex|posthog|ozbrain|job|remote|github|hn|hacker)\b/i.test(query);
+    const isBriefQuery = lower.includes('brief') || lower.includes('executive') || lower.includes('summary');
 
-    if (scoredRecords.length > 0) {
-      const topMatches = scoredRecords.slice(0, 3).map(s => s.record);
-      
-      const bullets = topMatches.map((rec, i) => {
-        const keyData = Object.entries(rec.data).slice(0, 3).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
-        return `${i + 1}. **${rec.title}**\n   - ${keyData}\n   - *Source*: \`${rec.collectorId}\` (${rec.category})`;
+    if (isOverviewQuery && records.length > 0) {
+      // Group records by collector
+      const byCollector = records.reduce((acc, r) => {
+        if (!acc[r.collectorId]) acc[r.collectorId] = [];
+        acc[r.collectorId].push(r);
+        return acc;
+      }, {} as Record<string, typeof records>);
+
+      const sections = Object.entries(byCollector).map(([cid, recs]) => {
+        const sample = recs.slice(0, 2).map(r => `   - **${r.title}**`).join('\n');
+        return `- **\`${cid}\`** — ${recs.length} records scraped\n${sample}`;
       }).join('\n\n');
 
-      aiReply = `I retrieved **${scoredRecords.length} relevant record(s)** from our Bright Data intelligence index matching "${query}":\n\n${bullets}`;
-      
-      citations = topMatches.map(rec => ({
-        recordId: rec.id,
-        title: rec.title.length > 32 ? rec.title.slice(0, 32) + '...' : rec.title,
-        sourceUrl: rec.url,
-        keyMetric: `${(rec.confidence * 100).toFixed(0)}% Match`
-      }));
-    } else if (lower.includes('brief') || lower.includes('executive') || lower.includes('summary')) {
+      aiReply = `Here's a complete overview of all **${records.length} records** scraped by OtoHeal's Bright Data collectors:\n\n${sections}\n\nAsk me about any specific topic (e.g. "trending repos", "remote jobs", "hacker news") for deeper analysis.`;
+      citations = Object.keys(byCollector).slice(0, 3).map(cid => {
+        const first = byCollector[cid][0];
+        return { recordId: first.id, title: `${byCollector[cid].length} records`, sourceUrl: first.url, keyMetric: cid.slice(0, 16) };
+      });
+    } else if (isBriefQuery) {
       aiReply = '### EXECUTIVE INTELLIGENCE SUMMARY · OTOHEAL RADAR\n\n- **Developer & Agent Ecosystem:** Claude Code and Cursor plugins lead developer velocity with +2,300 collective daily stars.\n- **Open-Source Infrastructure:** Rust Glancer gaining massive traction for lowering LSP memory footprint by 100x.\n- **Protocol Evolution:** Model Context Protocol (MCP) published unified developer roadmap.\n- **Collector Pipeline Health:** 3/3 Bright Data Scraper Studio collectors operating at 100% HP with automated self-healing active.';
       citations = [
         { recordId: 'rec_hn_01', title: 'Hacker News Live Feed', sourceUrl: 'https://news.ycombinator.com', keyMetric: 'Real-Time Scrape' },
         { recordId: 'rec_gh_01', title: 'GitHub Trending Feed', sourceUrl: 'https://github.com/trending', keyMetric: 'Real-Time Scrape' }
       ];
     } else {
-      aiReply = `I cross-referenced "${query}" across the ${records.length} active records in memory extracted by Bright Data Scraper Studio. No direct schema matches were found. Try searching for terms like **"Rust"**, **"Claude"**, **"Cursor"**, **"Codex"**, **"PostHog"**, or **"OzBrain"**.`;
+      // Keyword-based scoring across all records
+      const keywords = lower.split(/\s+/).filter(w => w.length > 2);
+      
+      const scoredRecords = records.map(r => {
+        let score = 0;
+        const titleLower = r.title.toLowerCase();
+        const dataStr = JSON.stringify(r.data).toLowerCase();
+        
+        keywords.forEach(kw => {
+          if (titleLower.includes(kw)) score += 3;
+          if (dataStr.includes(kw)) score += 1.5;
+          if (r.category.toLowerCase().includes(kw)) score += 2;
+        });
+        return { record: r, score };
+      }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+
+      if (scoredRecords.length > 0) {
+        const topMatches = scoredRecords.slice(0, 3).map(s => s.record);
+        
+        const bullets = topMatches.map((rec, i) => {
+          const keyData = Object.entries(rec.data).slice(0, 3).map(([k, v]) => `**${k}**: ${v}`).join(' · ');
+          return `${i + 1}. **${rec.title}**\n   - ${keyData}\n   - *Source*: \`${rec.collectorId}\` (${rec.category})`;
+        }).join('\n\n');
+
+        aiReply = `I retrieved **${scoredRecords.length} relevant record(s)** from our Bright Data intelligence index matching "${query}":\n\n${bullets}`;
+        
+        citations = topMatches.map(rec => ({
+          recordId: rec.id,
+          title: rec.title.length > 32 ? rec.title.slice(0, 32) + '...' : rec.title,
+          sourceUrl: rec.url,
+          keyMetric: `${(rec.confidence * 100).toFixed(0)}% Match`
+        }));
+      } else {
+        // Fallback — show a sample of what's available
+        const sample = records.slice(0, 3).map((r, i) => `${i + 1}. **${r.title}** (\`${r.collectorId}\`)`).join('\n');
+        aiReply = `No exact matches for "${query}" across ${records.length} records. Here's a sample of what's indexed:\n\n${sample}\n\nTry asking about **trending repos**, **hacker news stories**, **remote jobs**, or say **"show me everything"**.`;
+      }
     }
 
     soundEngine.playHeal();

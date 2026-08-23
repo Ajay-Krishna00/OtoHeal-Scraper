@@ -121,7 +121,7 @@ oto-heal-scraper/
 │   │   │   ├── AutoHealerMatrix.tsx # Visual DOM diff & 4-phase heal cockpit
 │   │   │   ├── IntelligenceRadar.tsx# Live data stream & anomaly detector
 │   │   │   └── RAGChatHub.tsx       # AI chat over scraped data with citations
-│   │   └── Navbar.tsx               # Header topbar, watchdog status & SFX toggle
+│   │   └── Navbar.tsx               # Header topbar & SFX toggle
 │   ├── data/                        # Real scraped JSON datasets from Bright Data
 │   ├── services/
 │   │   ├── mockData.ts              # Production collector schemas & seed records

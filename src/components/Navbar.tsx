@@ -43,14 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onSelectTab }) => {
           </div>
         </div>
 
-        {/* Status & Sound */}
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-2 bg-slate-800 border-2 border-slate-700 px-3.5 py-2 font-mono text-xs text-white">
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse" />
-            <span className="font-bold text-yellow-400">WATCHDOG:</span>
-            <span className="text-white font-bold">ONLINE</span>
-          </div>
-
+        {/* Sound Toggle */}
+        <div className="flex items-center">
           <button
             onClick={handleToggleSound}
             className={`pixel-btn ${!isMuted ? 'pixel-btn-yellow' : 'pixel-btn-dark'} text-xs gap-2 py-2 px-3.5`}
