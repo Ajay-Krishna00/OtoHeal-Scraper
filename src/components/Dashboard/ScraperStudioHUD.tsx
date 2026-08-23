@@ -57,70 +57,70 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Top Stats Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="pixel-box p-6 border-l-4 border-l-yellow-400">
+        <div className="pixel-box p-7 border-l-4 border-l-yellow-400">
           <div className="flex items-center justify-between text-slate-300 font-silkscreen text-xs font-bold">
             <span>ACTIVE COLLECTORS</span>
-            <Server className="w-5 h-5 text-yellow-400" />
+            <Server className="w-4 h-4 text-yellow-400" />
           </div>
-          <div className="mt-3 font-pixel text-3xl text-yellow-400 font-bold">
+          <div className="mt-2.5 font-pixel text-xl text-yellow-400 font-bold">
             {stats.activeCollectors} / {collectors.length}
           </div>
-          <p className="mt-1 font-sans text-sm text-slate-300">
+          <p className="mt-1 font-sans text-xs text-slate-300">
             Deployed Endpoints
           </p>
         </div>
 
-        <div className="pixel-box p-6 border-l-4 border-l-yellow-400">
+        <div className="pixel-box p-7 border-l-4 border-l-yellow-400">
           <div className="flex items-center justify-between text-slate-300 font-silkscreen text-xs font-bold">
             <span>ROWS HARVESTED</span>
-            <Activity className="w-5 h-5 text-yellow-400" />
+            <Activity className="w-4 h-4 text-yellow-400" />
           </div>
-          <div className="mt-3 font-pixel text-3xl text-white font-bold">
+          <div className="mt-2.5 font-pixel text-xl text-white font-bold">
             {stats.totalRowsHarvested.toLocaleString()}
           </div>
-          <p className="mt-1 font-sans text-sm text-slate-300">
+          <p className="mt-1 font-sans text-xs text-slate-300">
             Structured Data Records
           </p>
         </div>
 
-        <div className="pixel-box p-6 border-l-4 border-l-yellow-400">
+        <div className="pixel-box p-7 border-l-4 border-l-yellow-400">
           <div className="flex items-center justify-between text-slate-300 font-silkscreen text-xs font-bold">
             <span>AUTO-HEALS EXECUTED</span>
-            <RefreshCw className="w-5 h-5 text-yellow-400" />
+            <RefreshCw className="w-4 h-4 text-yellow-400" />
           </div>
-          <div className="mt-3 font-pixel text-3xl text-yellow-300 font-bold">
+          <div className="mt-2.5 font-pixel text-xl text-yellow-300 font-bold">
             {stats.autoHealsCompleted}
           </div>
-          <p className="mt-1 font-sans text-sm text-slate-300">
+          <p className="mt-1 font-sans text-xs text-slate-300">
             Zero-Downtime Repaired
           </p>
         </div>
 
-        <div className="pixel-box p-6 border-l-4 border-l-yellow-400">
+        <div className="pixel-box p-7 border-l-4 border-l-yellow-400">
           <div className="flex items-center justify-between text-slate-300 font-silkscreen text-xs font-bold">
             <span>UPTIME RELIABILITY</span>
-            <ShieldCheck className="w-5 h-5 text-yellow-400" />
+            <ShieldCheck className="w-4 h-4 text-yellow-400" />
           </div>
-          <div className="mt-3 font-pixel text-3xl text-white font-bold">
+          <div className="mt-2.5 font-pixel text-xl text-white font-bold">
             {stats.averageUptimePct}%
           </div>
-          <p className="mt-1 font-sans text-sm text-slate-300">
+          <p className="mt-1 font-sans text-xs text-slate-300">
             Schema Fidelity Guarantee
           </p>
         </div>
       </div>
 
       {/* Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#111827] p-6 border-2 border-slate-700">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#111827] p-8 border-2 border-slate-700">
         <div>
-          <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold flex items-center gap-3">
+          <h2 className="font-pixel text-base text-yellow-400 font-bold flex items-center gap-3">
             <span>COLLECTOR MATRIX</span>
             <span className="text-xs font-silkscreen text-slate-300 font-normal">({collectors.length} DEPLOYED)</span>
           </h2>
-          <p className="font-sans text-sm text-slate-300 mt-1.5 font-medium">
+          <p className="font-sans text-sm text-slate-300 mt-1 font-medium">
             Autonomous web scrapers extracting long-tail, unindexed public data sources.
           </p>
         </div>
@@ -129,13 +129,13 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
           onClick={() => { soundEngine.playChirp(); setShowCreateModal(true); }}
           className="pixel-btn pixel-btn-yellow text-xs gap-2 shrink-0 py-3 px-5 font-bold"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-4 h-4" />
           <span>NEW SCRAPER</span>
         </button>
       </div>
 
       {/* Collector Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {collectors.map((collector) => {
           const isHealthy = collector.status === 'HEALTHY';
           const isDrift = collector.status === 'DRIFT_DETECTED';
@@ -144,7 +144,7 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
           return (
             <div
               key={collector.id}
-              className={`pixel-box p-6 transition-all ${
+              className={`pixel-box p-8 transition-all ${
                 isDrift ? 'pixel-box-coral' : 'hover:border-yellow-400'
               }`}
             >
@@ -152,7 +152,7 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="font-silkscreen text-lg text-white font-bold">
+                    <span className="font-silkscreen text-base text-white font-bold">
                       {collector.name}
                     </span>
                     <span className="pixel-tag border-slate-600 bg-slate-800 text-yellow-400 font-bold text-xs">
@@ -194,7 +194,7 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
               </div>
 
               {/* Health Gauge */}
-              <div className="mt-5">
+              <div className="mt-6">
                 <div className="flex items-center justify-between font-sans text-sm mb-1.5">
                   <span className="text-slate-300 font-medium flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-yellow-400" />
@@ -213,12 +213,12 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
               </div>
 
               {/* Description */}
-              <p className="mt-4 font-sans text-sm text-slate-200 leading-relaxed font-normal">
+              <p className="mt-5 font-sans text-sm text-slate-200 leading-relaxed font-normal">
                 {collector.description}
               </p>
 
               {/* Fields preview */}
-              <div className="mt-4 pt-4 border-t border-slate-700 flex items-center justify-between gap-3 flex-wrap">
+              <div className="mt-5 pt-5 border-t border-slate-700 flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-2 flex-wrap">
                   {collector.fields.map(f => (
                     <span 
@@ -240,7 +240,7 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-5 pt-4 border-t border-slate-700 flex items-center justify-between gap-3">
+              <div className="mt-6 pt-5 border-t border-slate-700 flex items-center justify-between gap-3">
                 <button
                   onClick={(e) => handleRunScraper(collector, e)}
                   disabled={isRunning}

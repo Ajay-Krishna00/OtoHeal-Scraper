@@ -16,7 +16,7 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
   const [activeRecordModal, setActiveRecordModal] = useState<ScrapedRecord | null>(null);
   const [copiedRaw, setCopiedRaw] = useState(false);
 
-  const categories = ['ALL', 'GovProcure', 'AgriCommodity', 'BioRegulatory', 'DevChangelog'];
+  const categories = ['ALL', 'TechNews', 'DevEcosystem', 'TalentMarket'];
 
   const filteredRecords = records.filter(r => {
     const matchesCat = selectedCategory === 'ALL' || r.category === selectedCategory;
@@ -77,17 +77,17 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Anomaly Alerts */}
       {anomalies.length > 0 && (
-        <div className="pixel-box-coral p-6 bg-[#140C12] space-y-4">
+        <div className="pixel-box-coral p-8 bg-[#140C12] space-y-4">
           <div className="flex items-center gap-2.5 text-rose-300 font-silkscreen text-xs font-bold">
             <AlertOctagon className="w-5 h-5 text-rose-400" />
             <span>RADAR ANOMALY DETECTION ({anomalies.length} ALERTS)</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {anomalies.map(anom => (
-              <div key={anom.id} className="p-5 bg-black/60 border-2 border-rose-700 font-sans text-xs flex items-start gap-3.5">
+              <div key={anom.id} className="p-6 bg-black/60 border-2 border-rose-700 font-sans text-xs flex items-start gap-4">
                 <span className="w-3 h-3 bg-rose-500 mt-1 shrink-0 rounded-full animate-ping" />
                 <div>
                   <span className="text-white font-bold text-base block">{anom.title}</span>
@@ -101,8 +101,8 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
       )}
 
       {/* Filter & Search Bar */}
-      <div className="pixel-box p-6 bg-[#111827] space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pixel-box p-8 bg-[#111827] space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           {/* Category Tabs */}
           <div className="flex items-center gap-2.5 flex-wrap">
             {categories.map(cat => (
@@ -157,12 +157,12 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
           <span>{filteredRecords.length} ITEMS FOUND</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 font-sans">
+        <div className="grid grid-cols-1 gap-5 font-sans">
           {filteredRecords.map(record => (
             <div
               key={record.id}
               onClick={() => { soundEngine.playChirp(); setActiveRecordModal(record); }}
-              className="pixel-box p-6 bg-[#111827] hover:border-yellow-400 transition-all cursor-pointer space-y-4 group"
+              className="pixel-box p-7 bg-[#111827] hover:border-yellow-400 transition-all cursor-pointer space-y-4 group"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
@@ -170,7 +170,7 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
                     <span className="pixel-tag border-slate-600 bg-slate-800 text-yellow-400 font-bold text-xs">
                       {record.category}
                     </span>
-                    <span className="font-silkscreen text-base sm:text-lg text-white font-bold group-hover:text-yellow-300 transition-colors">
+                    <span className="font-silkscreen text-base text-white font-bold group-hover:text-yellow-300 transition-colors">
                       {record.title}
                     </span>
                   </div>
@@ -190,9 +190,9 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
               </div>
 
               {/* Badges Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-700">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-700">
                 {Object.entries(record.data).slice(0, 4).map(([key, val]) => (
-                  <div key={key} className="bg-[#0B0F19] p-3 border border-slate-700 text-xs truncate">
+                  <div key={key} className="bg-[#0B0F19] p-3.5 border border-slate-700 text-xs truncate">
                     <span className="text-slate-400 block uppercase text-[10px] font-silkscreen mb-1 font-bold">{key.replace(/_/g, ' ')}</span>
                     <span className="text-white font-bold truncate block text-sm">{String(val)}</span>
                   </div>
@@ -225,7 +225,7 @@ export const IntelligenceRadar: React.FC<IntelligenceRadarProps> = ({ records })
             <div className="space-y-5 font-sans text-sm">
               <div>
                 <span className="text-slate-400 text-xs block mb-1 font-bold">TITLE</span>
-                <span className="text-white font-bold text-lg">{activeRecordModal.title}</span>
+                <span className="text-white font-bold text-base">{activeRecordModal.title}</span>
               </div>
 
               <div className="flex items-center gap-6 text-slate-300 text-sm">

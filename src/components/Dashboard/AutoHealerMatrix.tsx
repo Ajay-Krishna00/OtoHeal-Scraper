@@ -59,14 +59,14 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header Banner */}
-      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pixel-box-yellow p-8 bg-[#111827] space-y-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <div className="flex items-center gap-3">
-              <Sparkles className="w-6 h-6 text-yellow-400" />
-              <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
+              <Sparkles className="w-5 h-5 text-yellow-400" />
+              <h2 className="font-pixel text-base text-yellow-400 font-bold">
                 AUTONOMOUS SELF-HEALING ENGINE
               </h2>
             </div>
@@ -76,7 +76,7 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
           </div>
 
           {/* Collector Target Picker */}
-          <div className="shrink-0 flex items-center gap-3 bg-[#0B0F19] p-3 border-2 border-slate-700">
+          <div className="shrink-0 flex items-center gap-3 bg-[#0B0F19] p-3.5 border-2 border-slate-700">
             <span className="font-silkscreen text-xs text-white font-bold">TARGET:</span>
             <select
               value={activeCollectorId}
@@ -98,21 +98,21 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
       </div>
 
       {/* Interactive Simulation Cockpit */}
-      <div className={`pixel-box p-6 transition-all ${
+      <div className={`pixel-box p-8 transition-all ${
         isBroken ? 'pixel-box-coral' : 'border-slate-700'
       }`}>
         {/* Status Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-slate-700 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-slate-700 pb-6">
           <div className="flex items-center gap-4">
-            <div className={`w-4 h-4 rounded-none ${
+            <div className={`w-3.5 h-3.5 rounded-none ${
               isBroken ? 'bg-rose-500 animate-ping' : isHealing ? 'bg-yellow-400 animate-spin' : 'bg-yellow-400'
             }`} />
             <div>
               <div className="flex items-center gap-3">
-                <span className="font-silkscreen text-lg text-white font-bold">
+                <span className="font-silkscreen text-base text-white font-bold">
                   {currentCollector.name}
                 </span>
-                <span className="font-mono text-sm text-yellow-400 font-bold">[{currentCollector.id}]</span>
+                <span className="font-mono text-xs text-yellow-400 font-bold">[{currentCollector.id}]</span>
               </div>
               <p className="font-sans text-sm text-slate-300 mt-1">
                 {currentCollector.targetUrl}
@@ -147,10 +147,10 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
         </div>
 
         {/* Health State & Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-          <div className="bg-slate-800/80 p-5 border-2 border-slate-700">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-7">
+          <div className="bg-slate-800/80 p-6 border-2 border-slate-700">
             <span className="font-silkscreen text-xs text-slate-300 block mb-2 font-bold">COLLECTOR HEALTH</span>
-            <div className="flex items-center justify-between font-sans text-base mb-2">
+            <div className="flex items-center justify-between font-sans text-sm mb-2">
               <span className={`font-bold font-mono ${currentCollector.healthScore > 50 ? 'text-yellow-400' : 'text-rose-400'}`}>
                 {currentCollector.healthScore}% {isBroken ? 'CRITICAL DRIFT' : 'OPTIMAL'}
               </span>
@@ -164,10 +164,10 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
             </div>
           </div>
 
-          <div className="bg-slate-800/80 p-5 border-2 border-slate-700">
+          <div className="bg-slate-800/80 p-6 border-2 border-slate-700">
             <span className="font-silkscreen text-xs text-slate-300 block mb-2 font-bold">WATCHDOG STATUS</span>
-            <div className="flex items-center gap-2 font-sans text-base">
-              <ShieldCheck className={`w-5 h-5 ${isBroken ? 'text-rose-400' : 'text-yellow-400'}`} />
+            <div className="flex items-center gap-2 font-sans text-sm">
+              <ShieldCheck className={`w-4 h-4 ${isBroken ? 'text-rose-400' : 'text-yellow-400'}`} />
               <span className={isBroken ? 'text-rose-400 font-bold' : 'text-white font-bold'}>
                 {isBroken ? 'SCHEMA DRIFT DETECTED' : 'EXTRACTION INTEGRITY 100%'}
               </span>
@@ -177,7 +177,7 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-5 border-2 border-slate-700">
+          <div className="bg-slate-800/80 p-6 border-2 border-slate-700">
             <span className="font-silkscreen text-xs text-slate-300 block mb-2 font-bold">ZERO-DOWNTIME PROXY API</span>
             <div className="font-mono text-xs text-yellow-300 truncate font-bold">
               POST /dca/trigger?collector={currentCollector.id}
@@ -190,13 +190,13 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
 
         {/* 4-Step Healing Progress */}
         {(isHealing || healingPhase > 0) && (
-          <div className="mt-6 bg-[#0B0F19] p-6 border-2 border-yellow-400 space-y-4">
-            <div className="flex items-center justify-between font-silkscreen text-sm text-yellow-400 font-bold">
+          <div className="mt-8 bg-[#0B0F19] p-6 border-2 border-yellow-400 space-y-4">
+            <div className="flex items-center justify-between font-silkscreen text-xs text-yellow-400 font-bold">
               <span className="flex items-center gap-2">
-                <Flame className="w-5 h-5 text-yellow-400" />
+                <Flame className="w-4 h-4 text-yellow-400" />
                 <span>AUTONOMOUS REPAIR PIPELINE</span>
               </span>
-              <span className="font-mono text-sm">{healingPhase}/4 PHASES COMPLETE</span>
+              <span className="font-mono text-xs">{healingPhase}/4 PHASES COMPLETE</span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-sans text-xs">
@@ -222,9 +222,9 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
 
         {/* Side-by-Side Visual DOM Diff */}
         {scenario && (
-          <div className="mt-8 space-y-4">
-            <h3 className="font-pixel text-base text-white flex items-center gap-2.5 font-bold">
-              <FileCode className="w-5 h-5 text-yellow-400" />
+          <div className="mt-9 space-y-4">
+            <h3 className="font-pixel text-sm text-white flex items-center gap-2.5 font-bold">
+              <FileCode className="w-4 h-4 text-yellow-400" />
               <span>VISUAL EXTRACTION INSPECTOR & DOM DIFF</span>
             </h3>
 
@@ -325,11 +325,11 @@ export const AutoHealerMatrix: React.FC<AutoHealerMatrixProps> = ({
       </div>
 
       {/* Audit Trail */}
-      <div className="pixel-box p-6 bg-[#111827] space-y-4">
+      <div className="pixel-box p-8 bg-[#111827] space-y-5">
         <div className="flex items-center justify-between border-b-2 border-slate-700 pb-4">
           <div>
             <h3 className="font-pixel text-base text-yellow-400 flex items-center gap-2.5 font-bold">
-              <Clock className="w-5 h-5 text-yellow-400" />
+              <Clock className="w-4 h-4 text-yellow-400" />
               <span>SELF-HEALING AUDIT TRAIL</span>
             </h3>
             <p className="font-sans text-sm text-slate-300 mt-1 font-medium">

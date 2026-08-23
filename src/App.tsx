@@ -4,10 +4,9 @@ import { ScraperStudioHUD } from './components/Dashboard/ScraperStudioHUD';
 import { AutoHealerMatrix } from './components/Dashboard/AutoHealerMatrix';
 import { IntelligenceRadar } from './components/Dashboard/IntelligenceRadar';
 import { RAGChatHub } from './components/Dashboard/RAGChatHub';
-import { TerminalConsole } from './components/Dashboard/TerminalConsole';
-import { DeveloperExport } from './components/Dashboard/DeveloperExport';
 import { scraperEngine } from './services/scraperEngine';
-import { Collector, ScrapedRecord, HealingEvent, TerminalLog } from './types/scraper';
+import { Collector, ScrapedRecord, HealingEvent } from './types/scraper';
+import { Github, Heart } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>('hud');
@@ -17,14 +16,12 @@ export function App() {
   const [collectors, setCollectors] = useState<Collector[]>(scraperEngine.getCollectors());
   const [records, setRecords] = useState<ScrapedRecord[]>(scraperEngine.getRecords());
   const [healingHistory, setHealingHistory] = useState<HealingEvent[]>(scraperEngine.getHealingHistory());
-  const [logs, setLogs] = useState<TerminalLog[]>(scraperEngine.getTerminalLogs());
 
   useEffect(() => {
     const unsubscribe = scraperEngine.subscribe(() => {
       setCollectors([...scraperEngine.getCollectors()]);
       setRecords([...scraperEngine.getRecords()]);
       setHealingHistory([...scraperEngine.getHealingHistory()]);
-      setLogs([...scraperEngine.getTerminalLogs()]);
     });
     return unsubscribe;
   }, []);
@@ -44,7 +41,7 @@ export function App() {
         />
 
         {/* Main Content Area */}
-        <main className="max-w-7xl mx-auto px-6 py-8 relative z-10">
+        <main className="max-w-7xl mx-auto px-8 py-10 relative z-10">
           {activeTab === 'hud' && (
             <ScraperStudioHUD
               collectors={collectors}
@@ -71,24 +68,12 @@ export function App() {
               records={records}
             />
           )}
-
-          {activeTab === 'terminal' && (
-            <TerminalConsole
-              logs={logs}
-            />
-          )}
-
-          {activeTab === 'export' && (
-            <DeveloperExport
-              collectors={collectors}
-            />
-          )}
         </main>
       </div>
 
       {/* Clean Minimal Footer */}
-      <footer className="border-t border-slate-800 bg-[#111827] py-6 px-6 relative z-10 mt-16 font-sans text-xs text-slate-300">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="border-t border-slate-800 bg-[#111827] py-8 px-8 relative z-10 mt-20 font-sans text-sm text-slate-300">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <div className="w-6 h-6 bg-yellow-400 flex items-center justify-center font-pixel text-xs text-black font-bold">
               Ω
@@ -96,11 +81,22 @@ export function App() {
             <span className="font-silkscreen text-yellow-400 text-sm font-bold">
               OTO-HEAL SCRAPER
             </span>
-            <span className="text-slate-400">· Autonomous Self-Healing Web Intelligence</span>
+            <span className="text-slate-400 text-xs sm:text-sm">· Autonomous Self-Healing Web Intelligence</span>
           </div>
 
-          <div className="text-slate-400 text-xs font-mono font-medium">
-            © 2026 OtoHeal. Zero-Downtime Autonomous Pipeline.
+          <div className="flex items-center gap-2 text-slate-300 text-xs sm:text-sm font-medium">
+            <span>Made with</span>
+            <Heart className="w-4 h-4 text-rose-500 fill-rose-500 inline animate-pulse" />
+            <span>by</span>
+            <a
+              href="https://github.com/Ajay-Krishna00/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-yellow-400 hover:text-yellow-300 font-bold hover:underline ml-1"
+            >
+              <Github className="w-4 h-4" />
+              <span>Ajay Krishna D</span>
+            </a>
           </div>
         </div>
       </footer>

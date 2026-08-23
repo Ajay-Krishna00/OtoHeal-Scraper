@@ -57,13 +57,13 @@ export const TerminalConsole: React.FC<TerminalConsoleProps> = ({ logs }) => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header & Quick Commands */}
-      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-4">
+      <div className="pixel-box-yellow p-8 bg-[#111827] space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <TermIcon className="w-6 h-6 text-yellow-400" />
-            <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
+            <TermIcon className="w-5 h-5 text-yellow-400" />
+            <h2 className="font-pixel text-base text-yellow-400 font-bold">
               BRIGHT DATA CLI TERMINAL (<code className="text-yellow-300 font-bold">bdata</code>)
             </h2>
           </div>
@@ -87,7 +87,7 @@ export const TerminalConsole: React.FC<TerminalConsoleProps> = ({ logs }) => {
         </div>
 
         {/* Quick Command Chips */}
-        <div className="flex items-center gap-2.5 flex-wrap pt-3 border-t border-slate-700">
+        <div className="flex items-center gap-2.5 flex-wrap pt-4 border-t border-slate-700">
           <span className="font-silkscreen text-xs text-slate-300 mr-2 font-bold">QUICK RUN:</span>
           {quickCommands.map((q, idx) => (
             <button
@@ -102,10 +102,10 @@ export const TerminalConsole: React.FC<TerminalConsoleProps> = ({ logs }) => {
       </div>
 
       {/* Terminal Viewport */}
-      <div className="pixel-box p-6 bg-[#06080D] font-mono text-sm border-2 border-slate-700 min-h-[500px] max-h-[600px] overflow-y-auto flex flex-col justify-between">
+      <div className="pixel-box p-8 bg-[#06080D] font-mono text-sm border-2 border-slate-700 min-h-[500px] max-h-[600px] overflow-y-auto flex flex-col justify-between">
         <div className="space-y-3">
           <div className="text-slate-400 text-xs pb-3 border-b border-slate-800 font-silkscreen font-bold">
-            BRIGHT DATA SCRAPER STUDIO v1.4.0 · TERMINAL RUNNER ACTIVE
+            BRIGHT DATA SCRAPER STUDIO · TERMINAL RUNNER ACTIVE
           </div>
 
           {logs.map((log) => {

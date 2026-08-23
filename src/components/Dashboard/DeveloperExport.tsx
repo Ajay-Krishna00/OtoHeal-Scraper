@@ -141,12 +141,12 @@ main().catch(console.error);
   const current = snippets[activeSnippetTab];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-3">
+      <div className="pixel-box-yellow p-8 bg-[#111827] space-y-3">
         <div className="flex items-center gap-3">
-          <GitBranch className="w-6 h-6 text-yellow-400" />
-          <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
+          <GitBranch className="w-5 h-5 text-yellow-400" />
+          <h2 className="font-pixel text-base text-yellow-400 font-bold">
             DEVELOPER EXPORT & CI/CD PIPELINE
           </h2>
         </div>
@@ -191,7 +191,7 @@ main().catch(console.error);
       </div>
 
       {/* Code Viewer */}
-      <div className="pixel-box p-6 bg-[#111827] space-y-4 font-mono text-xs">
+      <div className="pixel-box p-8 bg-[#111827] space-y-5 font-mono text-xs">
         <div className="flex items-center justify-between border-b-2 border-slate-700 pb-4">
           <div>
             <span className="font-silkscreen text-base text-white font-bold block">{current.title}</span>

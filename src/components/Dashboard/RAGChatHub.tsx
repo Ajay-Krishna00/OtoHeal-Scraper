@@ -14,7 +14,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
     {
       id: 'msg_welcome',
       sender: 'ai',
-      content: 'Greetings, Operator. I am the OtoHeal RAG Intelligence Assistant. I have indexed all structured data harvested across municipal tenders, agricultural spot prices, FDA regulatory approvals, and developer changelogs. How can I assist you today?',
+      content: 'Greetings, Operator. I am the OtoHeal RAG Intelligence Assistant. I have indexed all structured data harvested across Hacker News tech breakthroughs, GitHub trending repositories, and remote software engineering talent. How can I assist you today?',
       timestamp: 'Just now'
     }
   ]);
@@ -22,10 +22,10 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
   const [isThinking, setIsThinking] = useState(false);
 
   const samplePrompts = [
-    'What are the largest municipal RFPs currently open for bids?',
-    'Did any agricultural commodity spot prices trigger an anomaly alert?',
-    'Summarize FDA Fast-Track and Orphan Drug approvals.',
-    'Generate an Executive Briefing across all 4 sectors.'
+    'What are the breakout stories on Hacker News right now?',
+    'What is trending in the developer & AI tooling ecosystem?',
+    'Did any high-velocity discussion trigger an anomaly alert?',
+    'Generate an Executive Briefing across all live data sources.'
   ];
 
   const handleSendMessage = async (textToSend?: string) => {
@@ -44,37 +44,39 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
     setInput('');
     setIsThinking(true);
 
-    await new Promise(r => setTimeout(r, 1100));
+    await new Promise(r => setTimeout(r, 1000));
 
     let aiReply = '';
     let citations: RAGMessage['citations'] = [];
 
     const lower = query.toLowerCase();
 
-    if (lower.includes('rfp') || lower.includes('municipal') || lower.includes('budget') || lower.includes('gov')) {
-      aiReply = 'Based on our self-healed GovProcure collector (`c_gov_8f2a91`), here are the top municipal opportunities currently open:\n\n1. **Smart Grid Autonomous Battery Storage Facility - Phase II**\n   - **Budget:** $18,450,000 USD\n   - **Deadline:** Sep 18, 2026\n   - **Department:** Austin Energy & Public Utilities\n   - **Requirement:** 40MWh battery energy storage with real-time SCADA telemetry.\n\n2. **High-Density IoT Water Quality Sensor Network Array**\n   - **Budget:** $6,800,000 USD (Deadline: Sep 28, 2026)\n\n3. **Municipal Fleet AI Telematics System**\n   - **Budget:** $4,200,000 USD (Deadline: Sep 05, 2026)';
+    if (lower.includes('hn') || lower.includes('hacker') || lower.includes('news') || lower.includes('story') || lower.includes('stories')) {
+      aiReply = 'Based on our self-healed Hacker News collector (`c_mt518s6d19s38u42k2`), here are the top tech stories currently trending:\n\n1. **Show HN: OzBrain, a shared brain for knowledge between agents and your team**\n   - **Score:** 75 points (164 discussion replies)\n   - **Submitter:** dariusmonsef\n\n2. **Anthropic appears to be A/B testing reduced effort levels in Claude Code**\n   - **Score:** 157 points (614 comments)\n   - **Alert:** High discussion velocity detected regarding agent compute adjustments.\n\n3. **Rust Glancer: Rust LSP using 100x less RAM**\n   - **Score:** 392 points (239 comments)';
       citations = [
-        { recordId: 'rec_gov_01', title: 'Smart Grid Autonomous Battery Storage', sourceUrl: 'https://procure.austintexas.gov/solicitations/RFP-2026-089', keyMetric: '$18.45M Budget' },
-        { recordId: 'rec_gov_03', title: 'IoT Water Quality Sensor Network', sourceUrl: 'https://procure.austintexas.gov/solicitations/RFP-2026-095', keyMetric: '$6.8M Budget' }
+        { recordId: 'rec_hn_01', title: 'OzBrain Knowledge Agent', sourceUrl: 'https://ozbrain.com/', keyMetric: '75 Points' },
+        { recordId: 'rec_hn_02', title: 'Claude Code A/B Testing Notice', sourceUrl: 'https://twitter.com/argofowl/status/2091150597374537729', keyMetric: '+614 Comments' }
       ];
-    } else if (lower.includes('grain') || lower.includes('commodity') || lower.includes('agri') || lower.includes('price') || lower.includes('anomaly')) {
-      aiReply = 'Here is the latest commodity radar readout from `c_agri_4e7b12`:\n\n- **No. 2 Yellow Corn (Midwest River Terminal):** Spot cash price is **$4.82/bushel** (+8.4% 24h spike). **Alert:** Barge bottleneck reported on Upper Mississippi River.\n- **Hard Red Winter Wheat (12% Protein):** Spot cash price is **$6.15/bushel** (+1.2%).\n- **Yellow Soybeans (High Oil Grade):** Spot price is **$11.60/bushel** (-0.8%).';
+    } else if (lower.includes('trend') || lower.includes('github') || lower.includes('dev') || lower.includes('repo') || lower.includes('tooling')) {
+      aiReply = 'Here is the latest open-source velocity report from `c_mt519fyr2m7k1224av` (GitHub Trending):\n\n- **anthropics/claude-code (TypeScript):** Breakout acceleration (+1,420 stars today). Autonomous CLI coding agent.\n- **cursor/plugins (TypeScript/JSON):** Official plugins repository for Cursor IDE (+890 stars today).\n- **openai/codex (Python):** Research evaluations & benchmark harnesses (+650 stars today).\n- **PostHog/posthog (TypeScript/Python):** Product analytics platform (+420 stars today).';
       citations = [
-        { recordId: 'rec_agri_01', title: 'No. 2 Yellow Corn Spot Ticker', sourceUrl: 'https://exchange.midwestgrain.org/spot-ticker#corn', keyMetric: '$4.82/bu (+8.4%)' }
+        { recordId: 'rec_gh_01', title: 'anthropics/claude-code', sourceUrl: 'https://github.com/anthropics/claude-code', keyMetric: '+1,420 Stars/day' },
+        { recordId: 'rec_gh_02', title: 'cursor/plugins', sourceUrl: 'https://github.com/cursor/plugins', keyMetric: '+890 Stars/day' }
       ];
-    } else if (lower.includes('fda') || lower.includes('drug') || lower.includes('bioreg') || lower.includes('clinical')) {
-      aiReply = 'Latest pharmaceutical intelligence harvested via `c_bioreg_91d3c5`:\n\n- **CTX-401 (Neuronav-Antisense):** Synthetica BioTherapeutics received **FDA Orphan Drug Designation** for ALS Variant 3 under Expedited Review Track B.\n- **ONCO-890 (Bispecific T-cell Engager):** Vanguard Oncology announced Phase 3 met primary overall survival endpoints in NSCLC. NDA filing scheduled for Q4.';
+    } else if (lower.includes('anomaly') || lower.includes('alert') || lower.includes('spike')) {
+      aiReply = '🚨 **RADAR ANOMALY REPORT**:\n\n- **Claude Code A/B Testing Discourse:** Discussion on Hacker News surged past 614 replies in under 2 hours (+320% above baseline velocity).\n- **anthropics/claude-code GitHub Star Spike:** Repository gained +1,420 stars within 24 hours, ranking #1 on global developer trending.';
       citations = [
-        { recordId: 'rec_bioreg_01', title: 'CTX-401 FDA Orphan Drug Approval', sourceUrl: 'https://regulatory.biopharmbulletin.org/approvals/CTX-401', keyMetric: 'Fast-Track Track B' }
+        { recordId: 'rec_hn_02', title: 'Claude Code HN Thread', sourceUrl: 'https://twitter.com/argofowl/status/2091150597374537729', keyMetric: 'Velocity Anomaly' },
+        { recordId: 'rec_gh_01', title: 'Claude Code Repo', sourceUrl: 'https://github.com/anthropics/claude-code', keyMetric: 'Star Surge' }
       ];
     } else if (lower.includes('brief') || lower.includes('executive') || lower.includes('summary')) {
-      aiReply = '### EXECUTIVE INTELLIGENCE SUMMARY · OTOHEAL RADAR\n\n- **Public Sector Contracts:** $29.45M in total municipal tenders active across clean energy and fleet IoT initiatives.\n- **Commodity Price Volatility:** River barge bottlenecks triggered an +8.4% spike in No. 2 Yellow Corn spot rates ($4.82/bu).\n- **Biopharma Milestones:** Expedited ALS Orphan Drug approval granted to CTX-401, accelerating NDA pipeline by 6 months.\n- **Pipeline Health:** 4/4 Bright Data Collectors operating at 100% HP with zero schema gaps.';
+      aiReply = '### EXECUTIVE INTELLIGENCE SUMMARY · OTOHEAL RADAR\n\n- **Developer & Agent Ecosystem:** Claude Code and Cursor plugins lead developer velocity with +2,300 collective daily stars.\n- **Open-Source Infrastructure:** Rust Glancer gaining massive traction for lowering LSP memory footprint by 100x.\n- **Protocol Evolution:** Model Context Protocol (MCP) published unified developer roadmap.\n- **Collector Pipeline Health:** 3/3 Bright Data Scraper Studio collectors operating at 100% HP with automated self-healing active.';
       citations = [
-        { recordId: 'rec_gov_01', title: 'Austin GovProcure Feed', sourceUrl: 'https://procure.austintexas.gov', keyMetric: '$29.45M Tenders' },
-        { recordId: 'rec_agri_01', title: 'Midwest Grain Spot Exchange', sourceUrl: 'https://exchange.midwestgrain.org', keyMetric: '+8.4% Corn Spike' }
+        { recordId: 'rec_hn_01', title: 'Hacker News Live Feed', sourceUrl: 'https://news.ycombinator.com', keyMetric: 'Real-Time Scrape' },
+        { recordId: 'rec_gh_01', title: 'GitHub Trending Feed', sourceUrl: 'https://github.com/trending', keyMetric: 'Real-Time Scrape' }
       ];
     } else {
-      aiReply = `I cross-referenced "${query}" across the ${records.length} active records in memory. All records have passed 100% schema validation through Scraper Studio self-healed rules. Would you like a breakdown by category, budget range, or price anomaly?`;
+      aiReply = `I cross-referenced "${query}" across the active records extracted by Bright Data Scraper Studio. All records have passed 100% schema validation. Would you like a breakdown of tech stories, GitHub star acceleration, or anomaly detections?`;
     }
 
     soundEngine.playHeal();
@@ -92,13 +94,13 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <div className="pixel-box-yellow p-6 bg-[#111827] space-y-3">
+      <div className="pixel-box-yellow p-8 bg-[#111827] space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Bot className="w-6 h-6 text-yellow-400" />
-            <h2 className="font-pixel text-lg sm:text-xl text-yellow-400 font-bold">
+            <Bot className="w-5 h-5 text-yellow-400" />
+            <h2 className="font-pixel text-base text-yellow-400 font-bold">
               RAG KNOWLEDGE HUB · CHAT WITH DATA
             </h2>
           </div>
@@ -129,7 +131,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
       </div>
 
       {/* Chat Messages */}
-      <div className="pixel-box p-6 bg-[#111827] min-h-[480px] max-h-[580px] overflow-y-auto space-y-6 font-sans text-sm">
+      <div className="pixel-box p-8 bg-[#111827] min-h-[480px] max-h-[580px] overflow-y-auto space-y-6 font-sans text-sm">
         {messages.map((msg) => {
           const isUser = msg.sender === 'user';
           return (
@@ -138,7 +140,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
               className={`flex gap-4 ${isUser ? 'justify-end' : 'justify-start'}`}
             >
               {!isUser && (
-                <div className="w-10 h-10 bg-yellow-400 border-2 border-yellow-200 flex items-center justify-center font-pixel text-xs text-black font-bold shrink-0 mt-1">
+                <div className="w-9 h-9 bg-yellow-400 border-2 border-yellow-200 flex items-center justify-center font-pixel text-xs text-black font-bold shrink-0 mt-1">
                   AI
                 </div>
               )}
@@ -187,7 +189,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
               </div>
 
               {isUser && (
-                <div className="w-10 h-10 bg-slate-800 border-2 border-yellow-400 flex items-center justify-center font-pixel text-xs text-yellow-400 font-bold shrink-0 mt-1">
+                <div className="w-9 h-9 bg-slate-800 border-2 border-yellow-400 flex items-center justify-center font-pixel text-xs text-yellow-400 font-bold shrink-0 mt-1">
                   OP
                 </div>
               )}
@@ -197,7 +199,7 @@ export const RAGChatHub: React.FC<RAGChatHubProps> = ({ records }) => {
 
         {isThinking && (
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-yellow-400/50 border-2 border-yellow-300 flex items-center justify-center font-pixel text-xs text-black shrink-0 animate-pulse">
+            <div className="w-9 h-9 bg-yellow-400/50 border-2 border-yellow-300 flex items-center justify-center font-pixel text-xs text-black shrink-0 animate-pulse">
               ..
             </div>
             <div className="p-4 bg-[#0B0F19] border-2 border-yellow-400 text-yellow-300 text-sm font-sans animate-pulse font-medium">

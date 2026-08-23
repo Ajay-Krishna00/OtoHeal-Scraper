@@ -14,9 +14,9 @@ export interface FieldDefinition {
 }
 
 export interface Collector {
-  id: string; // e.g. c_gov_8f2a91
+  id: string; // e.g. c_mt518s6d19s38u42k2
   name: string;
-  category: 'GovProcure' | 'AgriCommodity' | 'BioRegulatory' | 'DevChangelog';
+  category: string;
   targetUrl: string;
   description: string;
   type: ScraperType;
