@@ -5,7 +5,7 @@ import { scraperEngine } from '../../services/scraperEngine';
 import { soundEngine } from '../../services/soundEngine';
 import { 
   Plus, Play, RefreshCw, AlertTriangle, ShieldCheck, 
-  Copy, Check, Flame, Server, Activity 
+  Copy, Check, Flame, Server, Activity, ExternalLink 
 } from 'lucide-react';
 
 interface ScraperStudioHUDProps {
@@ -269,6 +269,16 @@ export const ScraperStudioHUD: React.FC<ScraperStudioHUDProps> = ({ collectors, 
                   <RefreshCw className="w-4 h-4" />
                   <span>HEAL VIEW</span>
                 </button>
+
+                <a
+                  href={`https://brightdata.com/cp/scrapers/${collector.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pixel-btn pixel-btn-dark text-xs gap-2 py-2.5 px-4 font-bold"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>SCRAPER STUDIO</span>
+                </a>
               </div>
             </div>
           );
